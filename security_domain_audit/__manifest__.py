@@ -1,6 +1,6 @@
 {
     "name": "Security Domain Audit",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Technical",
     "summary": "Audit model access and record rules for a selected user",
     "author": "Miguel Vazquez",

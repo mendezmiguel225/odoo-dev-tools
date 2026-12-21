@@ -1,0 +1,957 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* security_domain_audit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:35+0000\n"
+"PO-Revision-Date: 2026-12-16 11:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "%s records"
+msgstr "%s registros"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "1 record"
+msgstr "1 registro"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Access"
+msgstr "Con acceso"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Access without read"
+msgstr "Acceso sin lectura"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Action"
+msgstr "Acción"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Active user:"
+msgstr "Usuario activo:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Allowed"
+msgstr "Permitido"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Allowed companies"
+msgstr "Compañías permitidas"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Allowed companies:"
+msgstr "Compañías permitidas:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Audit with these active companies:"
+msgstr "Auditar con estas compañías activas:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Blocked by the global rule: %s"
+msgstr "Lo bloquea la regla global: %s"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Can"
+msgstr "Puede"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Can create"
+msgstr "Puede crear"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Can delete"
+msgstr "Puede eliminar"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Can open it, but the model's code hides it in searches"
+msgstr "Puede abrirlo, pero el código del modelo lo oculta en las búsquedas"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Can read"
+msgstr "Puede leer"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Can write"
+msgstr "Puede modificar"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Cannot"
+msgstr "No puede"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Category"
+msgstr "Categoría"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Check a record"
+msgstr "Comprobar un registro"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Checking..."
+msgstr "Comprobando..."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Create"
+msgstr "Crear"
+
+#. module: security_domain_audit
+#: model:ir.model.fields,field_description:security_domain_audit.field_security_domain_audit_tool__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: security_domain_audit
+#: model:ir.model.fields,field_description:security_domain_audit.field_security_domain_audit_tool__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Current context:"
+msgstr "Contexto actual:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Default company:"
+msgstr "Compañía predeterminada:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Delete"
+msgstr "Eliminar"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Denied"
+msgstr "Denegado"
+
+#. module: security_domain_audit
+#: model:ir.model.fields,field_description:security_domain_audit.field_security_domain_audit_tool__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Does not match"
+msgstr "No cumple"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Does not match any of their groups' rules: %s"
+msgstr "No cumple ninguna de las reglas de sus grupos: %s"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Domain"
+msgstr "Dominio"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Domain of all the user's groups (OR)"
+msgstr "Dominio de todos los grupos del usuario (OR)"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Error"
+msgstr "Error"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Error while counting (see the server log)"
+msgstr "Error al contar (ver el log del servidor)"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Even so, the model's code lets them read part of the data"
+msgstr "Aun así, el código del modelo le deja leer parte de los datos"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Everyone (access right without group)"
+msgstr "Todos (permiso sin grupo)"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Failing rule: %s"
+msgstr "Regla con error: %s"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Filter by permission"
+msgstr "Filtrar por permiso"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"Find out whether the user can access a given record and what prevents it."
+msgstr ""
+"Descubre si el usuario puede acceder a un registro concreto y qué se lo "
+"impide."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Full access"
+msgstr "Acceso completo"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Global"
+msgstr "Global"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Global domain (AND)"
+msgstr "Dominio global (AND)"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Granted by"
+msgstr "Concedido por"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Group"
+msgstr "Grupo"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Groups"
+msgstr "Grupos"
+
+#. module: security_domain_audit
+#: model:ir.model.fields,field_description:security_domain_audit.field_security_domain_audit_tool__id
+msgid "ID"
+msgstr "ID"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Inherited from"
+msgstr "Heredada de"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"It is archived: it is not listed unless you filter by archived records."
+msgstr "Está archivado: no sale en las listas si no se filtra por archivados."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Lacks this permission on the model"
+msgstr "No tiene este permiso sobre el modelo"
+
+#. module: security_domain_audit
+#: model:ir.model.fields,field_description:security_domain_audit.field_security_domain_audit_tool__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: security_domain_audit
+#: model:ir.model.fields,field_description:security_domain_audit.field_security_domain_audit_tool__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Loading security audit..."
+msgstr "Cargando auditoría de seguridad..."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Match the domain and the user can read them:"
+msgstr "Cumplen el dominio y el usuario puede leerlos:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Match the domain:"
+msgstr "Cumplen el dominio:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Matches"
+msgstr "Cumple"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Matches the rules: blocked by the model's own code"
+msgstr "Cumple las reglas: lo bloquea código propio del modelo"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Menu"
+msgstr "Menú"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Menus related to the model"
+msgstr "Menús relacionados con el modelo"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Model access"
+msgstr "Acceso al modelo"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Model: %s"
+msgstr "Modelo: %s"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Models"
+msgstr "Modelos"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Models with access:"
+msgstr "Modelos con acceso:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "More than %s records"
+msgstr "Más de %s registros"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "No"
+msgstr "No"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "No access"
+msgstr "Sin acceso"
+
+#. module: security_domain_audit
+#. odoo-python
+#: code:addons/security_domain_audit/models/security_domain_audit.py:0
+msgid "No category"
+msgstr "Sin categoría"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "No model selected"
+msgstr "Sin modelo seleccionado"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "No models match the search."
+msgstr "No hay modelos que coincidan con la búsqueda."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "No records match the search"
+msgstr "No hay registros que coincidan"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "No users match the search"
+msgstr "No hay usuarios que coincidan"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "None of the user's groups grants it"
+msgstr "Ningún grupo del usuario lo concede"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"None of the user's groups is related to this model through access rights or "
+"rules."
+msgstr ""
+"Este modelo no tiene grupos del usuario relacionados por accesos o reglas."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Not applicable"
+msgstr "No se aplica"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Not computable: some rules fail"
+msgstr "No calculable: hay reglas con error"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Not selected"
+msgstr "Sin seleccionar"
+
+#. module: security_domain_audit
+#. odoo-python
+#: code:addons/security_domain_audit/models/security_domain_audit.py:0
+msgid "Only Settings users can run this audit."
+msgstr "Solo los usuarios de Ajustes pueden ejecutar esta auditoría."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Only models with access"
+msgstr "Solo modelos con acceso"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Only models without rules"
+msgstr "Solo modelos sin reglas"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Open company"
+msgstr "Abrir compañía"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Open menu"
+msgstr "Abrir menú"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Open model"
+msgstr "Abrir modelo"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Open permissions"
+msgstr "Abrir permisos"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Open rule"
+msgstr "Abrir regla"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Open user permissions"
+msgstr "Abrir permisos del usuario"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Partial access"
+msgstr "Acceso parcial"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Partial access, without read"
+msgstr "Acceso parcial, sin lectura"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Portal"
+msgstr "Portal"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Read"
+msgstr "Leer"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Read only"
+msgstr "Solo lectura"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Recently audited"
+msgstr "Auditado recientemente"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Record rules -"
+msgstr "Reglas de registro -"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"Record rules only filter: if a permission is denied here, no rule can enable"
+" it."
+msgstr ""
+"Las reglas de registro solo filtran: si un permiso está denegado aquí, "
+"ninguna regla lo habilita."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Records - %s (seen with your permissions)"
+msgstr "Registros - %s (vistos con tus permisos)"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Reload"
+msgstr "Recargar"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Reload audit"
+msgstr "Recargar auditoría"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Remove record"
+msgstr "Quitar el registro"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Rule"
+msgstr "Regla"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Rules"
+msgstr "Reglas"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"Rules inherited from parent models (_inherits) apply as well, in every mode."
+msgstr ""
+"También se aplican las reglas heredadas de los modelos padre (_inherits), en"
+" todos los modos."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Rules:"
+msgstr "Reglas:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Scope"
+msgstr "Alcance"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Search by name or ID..."
+msgstr "Buscar por nombre o ID..."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Search by name or login..."
+msgstr "Buscar por nombre o login..."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Search model..."
+msgstr "Buscar modelo..."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Searching..."
+msgstr "Buscando..."
+
+#. module: security_domain_audit
+#: model:ir.actions.client,name:security_domain_audit.action_security_domain_audit
+#: model:ir.ui.menu,name:security_domain_audit.menu_security_domain_audit
+msgid "Security Access Auditor"
+msgstr "Auditor de accesos"
+
+#. module: security_domain_audit
+#: model:ir.model,name:security_domain_audit.model_security_domain_audit_tool
+msgid "Security Domain Audit"
+msgstr "Auditoría de dominios de seguridad"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"Select a model in the sidebar to see its related groups, permissions and "
+"rules."
+msgstr ""
+"Selecciona un modelo en la barra lateral para ver grupos relacionados, "
+"permisos y reglas."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Selected model:"
+msgstr "Modelo seleccionado:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Show allowed companies"
+msgstr "Ver compañías permitidas"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Show companies"
+msgstr "Ver compañías"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Show group"
+msgstr "Ver grupo"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Show menu"
+msgstr "Ver menú"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Show rule"
+msgstr "Ver regla"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"Some rule cannot be evaluated for this user, so Odoo will also fail in this "
+"mode. Check the rules highlighted in the table."
+msgstr ""
+"Alguna regla no se puede evaluar para este usuario. Odoo también le dará "
+"error en este modo. Revisa las reglas marcadas en la tabla."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Text:"
+msgstr "Texto:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"The company of the record is not active in this audit. Tick it above to "
+"check the record with it:"
+msgstr ""
+"La compañía del registro no está activa en esta auditoría. Márcala arriba "
+"para comprobarlo con ella:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"The list opens with your permissions and companies, not those of the audited"
+" user: the number may differ"
+msgstr ""
+"La lista se abre con tus permisos y compañías, no con los del usuario "
+"auditado: el número puede variar"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"The record must match every global rule and at least one of the user's group"
+" rules."
+msgstr ""
+"Debe cumplir todas las reglas globales y al menos una de las de sus grupos."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "The record no longer exists."
+msgstr "El registro ya no existe."
+
+#. module: security_domain_audit
+#. odoo-python
+#: code:addons/security_domain_audit/models/security_domain_audit.py:0
+msgid "The records of this model cannot be checked."
+msgstr "No se pueden comprobar los registros de este modelo."
+
+#. module: security_domain_audit
+#. odoo-python
+#: code:addons/security_domain_audit/models/security_domain_audit.py:0
+msgid "The selected companies are not allowed for the audited user."
+msgstr "El usuario auditado no tiene acceso a las compañías seleccionadas."
+
+#. module: security_domain_audit
+#. odoo-python
+#: code:addons/security_domain_audit/models/security_domain_audit.py:0
+msgid "The selected model does not exist."
+msgstr "El modelo seleccionado no existe."
+
+#. module: security_domain_audit
+#. odoo-python
+#: code:addons/security_domain_audit/models/security_domain_audit.py:0
+msgid "The selected model is not available in the current registry."
+msgstr "El modelo seleccionado no está disponible en este momento."
+
+#. module: security_domain_audit
+#. odoo-python
+#: code:addons/security_domain_audit/models/security_domain_audit.py:0
+msgid "The selected user does not exist."
+msgstr "El usuario seleccionado no existe."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "The user has no access to the company of the record:"
+msgstr "El usuario no tiene acceso a la compañía del registro:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid ""
+"The user has no access to the model in this mode. The rule domain can filter"
+" records, but it does not grant access."
+msgstr ""
+"El usuario no tiene este permiso sobre el modelo. Las reglas solo filtran "
+"registros: no conceden acceso."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "The user has no read access"
+msgstr "El usuario no tiene permiso de lectura"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Theoretical"
+msgstr "Teórico"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Theoretical domain of the user (global AND groups AND inherited)"
+msgstr "Dominio teórico del usuario (global AND grupos AND heredadas)"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "There are no menus related to this model."
+msgstr "No hay menús relacionados con este modelo."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "There are no rules for this mode."
+msgstr "No hay reglas aplicables para este modo."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "This model cannot be searched"
+msgstr "No se puede buscar en este modelo"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "This model has no selectable fields to represent the domain visually."
+msgstr ""
+"Este modelo no tiene campos seleccionables para representar el dominio "
+"visualmente."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Too many records to count"
+msgstr "Demasiados registros para contarlos"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Unable to check the record."
+msgstr "No se ha podido comprobar el registro."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Unable to load model details."
+msgstr "No se ha podido cargar el detalle del modelo."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Unable to load security data for this user."
+msgstr "No se han podido cargar los datos de seguridad de este usuario."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Unable to load users for the security auditor."
+msgstr "No se han podido cargar los usuarios del auditor."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Unable to open the user permissions view."
+msgstr "No se ha podido abrir la vista de permisos del usuario."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "User groups related to the model"
+msgstr "Grupos del usuario relacionados con el modelo"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "User groups:"
+msgstr "Grupos del usuario:"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Users"
+msgstr "Usuarios"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Visible to the user"
+msgstr "Visible para el usuario"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "Write"
+msgstr "Modificar"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Yes"
+msgstr "Sí"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "no user"
+msgstr "sin usuario"
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/xml/security_domain_audit.xml:0
+msgid "· ir.model.access"
+msgstr "· ir.model.access"

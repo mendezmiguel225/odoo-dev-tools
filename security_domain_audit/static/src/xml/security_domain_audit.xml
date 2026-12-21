@@ -1,210 +1,385 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates xml:space="preserve">
-    <t t-name="security_domain_audit.SecurityDomainAudit" owl="1">
-        <div class="o_security_audit_view h-100 d-flex flex-column">
-            <div class="o_security_audit_header bg-white border-bottom p-3">
-                <div class="row g-3 align-items-end">
-                    <div class="col-lg-4 col-md-6">
-                        <label class="form-label fw-semibold mb-1">Usuario</label>
-                        <div class="input-group mb-2">
-                            <input
-                                type="text"
-                                class="form-control"
-                                placeholder="Buscar por nombre o login..."
-                                t-model="state.userSearch"
-                                t-on-keydown="onUserSearchKeydown"
-                            />
-                            <button
-                                type="button"
-                                class="btn btn-outline-secondary"
-                                title="Limpiar busqueda"
-                                t-on-click="clearUserSearch">
-                                <i class="fa fa-times"/>
-                            </button>
-                        </div>
-                        <select
-                            class="form-select"
-                            t-on-change="onUserChange"
-                            t-att-value="state.selectedUserId || ''">
-                            <option value="" t-if="!filteredUsers.length">No hay usuarios que coincidan...</option>
-                            <option
-                                t-foreach="filteredUsers"
-                                t-as="user"
-                                t-key="user.id"
-                                t-att-value="user.id"
-                                t-att-selected="user.id === state.selectedUserId">
-                                <t t-out="user.name"/> (<t t-out="user.login"/>)
-                            </option>
-                        </select>
-                        <div class="small text-muted mt-2">
-                            <t t-out="filteredUsers.length"/> resultados. Pulsa Enter para seleccionar el primero.
-                        </div>
+    <t t-name="security_domain_audit.SecurityDomainAudit">
+        <div class="o_security_audit_view h-100 d-flex">
+            <aside class="o_security_audit_sidebar border-end bg-white">
+                <div class="o_sdi_sidebar_section p-3 border-bottom">
+                    <label class="form-label fw-bold mb-1" for="o_sdi_user">User</label>
+                    <div class="o_sdi_user_select">
+                        <UserAutoComplete
+                            t-key="state.userInputKey"
+                            id="'o_sdi_user'"
+                            value="selectedUserLabel"
+                            sources="userSources"
+                            autoSelect="true"
+                            placeholder="text.userPlaceholder"
+                            onSelect.bind="onUserOptionSelect"
+                            onBlur.bind="onUserInputBlur"
+                        />
                     </div>
-                    <div class="col-lg-8 col-md-6 text-md-end">
-                        <div class="o_sdi_header_actions d-flex flex-wrap justify-content-end align-items-center gap-2 mb-2">
-                            <button
-                                type="button"
-                                class="btn btn-sm btn-outline-secondary"
-                                title="Recargar auditoria"
-                                t-att-disabled="state.loading"
-                                t-on-click="reloadAudit">
-                                <i class="fa fa-refresh me-1"/>Recargar
-                            </button>
-                            <span class="badge rounded-pill o_sdi_badge_counter">
-                                Modelos relacionados: <t t-out="state.models.length"/>
-                            </span>
-                            <span class="badge rounded-pill o_sdi_badge_counter">
-                                Grupos del usuario: <t t-out="state.groupCount"/>
+                </div>
+                <div class="o_sdi_sidebar_section p-3 border-bottom">
+                    <label class="form-label fw-bold mb-1">Models</label>
+                    <input
+                        type="text"
+                        class="form-control o_sdi_model_search"
+                        placeholder="Search model..."
+                        t-model="state.modelSearch"
+                    />
+                    <div class="form-check mt-2 mb-0">
+                        <input
+                            type="checkbox"
+                            class="form-check-input"
+                            id="o_sdi_only_accessible"
+                            t-model="state.onlyAccessible"
+                        />
+                        <label class="form-check-label" for="o_sdi_only_accessible">Only models with access</label>
+                    </div>
+                    <div class="form-check mb-0">
+                        <input
+                            type="checkbox"
+                            class="form-check-input"
+                            id="o_sdi_only_without_rules"
+                            t-model="state.onlyWithoutRules"
+                        />
+                        <label class="form-check-label" for="o_sdi_only_without_rules">Only models without rules</label>
+                    </div>
+                    <div class="o_sdi_perm_filters d-flex flex-wrap gap-1 mt-2" role="group" aria-label="Filter by permission">
+                        <button
+                            t-foreach="modelPerms"
+                            t-as="permInfo"
+                            t-key="permInfo.perm"
+                            type="button"
+                            class="btn btn-sm"
+                            t-att-class="state.permFilters.includes(permInfo.perm) ? 'btn-primary' : 'btn-outline-secondary'"
+                            t-att-title="permInfo.filterLabel"
+                            t-att-aria-pressed="state.permFilters.includes(permInfo.perm) ? 'true' : 'false'"
+                            t-on-click="() => this.togglePermFilter(permInfo.perm)">
+                            <i t-att-class="'fa ' + permInfo.icon + ' me-1'"/><t t-out="permInfo.filterLabel"/>
+                        </button>
+                    </div>
+                </div>
+                <div class="list-group list-group-flush o_security_audit_sidebar_list">
+                    <button
+                        t-foreach="filteredModels"
+                        t-as="model"
+                        t-key="model.id"
+                        type="button"
+                        class="list-group-item list-group-item-action"
+                        t-att-class="state.selectedModel === model.model ? 'active' : ''"
+                        t-on-click="() => this.onModelSelect(model.model)">
+                        <div class="fw-semibold"><t t-out="model.name"/></div>
+                        <div class="small opacity-75"><t t-out="model.model"/></div>
+                        <div class="mt-1">
+                            <span t-if="model.access === 'read'" class="badge rounded-pill o_sdi_badge_access me-1">Access</span>
+                            <span t-if="model.access === 'no_read'" class="badge rounded-pill o_sdi_badge_partial me-1">Access without read</span>
+                            <span t-if="!model.access" class="badge rounded-pill o_sdi_badge_no_access me-1">No access</span>
+                            <span t-if="model.from_rules" class="badge rounded-pill o_sdi_badge_rules">Rules</span>
+                        </div>
+                        <div class="o_sdi_perm_badges mt-1" t-if="model.perms">
+                            <span
+                                t-foreach="modelPerms"
+                                t-as="permInfo"
+                                t-key="permInfo.perm"
+                                class="badge rounded-pill me-1"
+                                t-att-class="model.perms[permInfo.perm] ? 'o_sdi_perm_badge_on' : 'o_sdi_perm_badge_off'"
+                                t-att-title="(model.perms[permInfo.perm] ? text.can : text.cannot) + ': ' + permInfo.label">
+                                <i t-att-class="'fa ' + permInfo.icon + ' me-1'"/><t t-out="permInfo.label"/>
                             </span>
                         </div>
-                        <div class="small text-muted mt-2">
-                            Usuario activo:
+                    </button>
+                    <div t-if="!filteredModels.length" class="p-3 text-muted small">
+                        No models match the search.
+                    </div>
+                </div>
+            </aside>
+
+            <div class="o_security_audit_main d-flex flex-column flex-grow-1 overflow-hidden">
+                <div class="o_security_audit_header bg-white border-bottom px-3 py-2 d-flex flex-wrap justify-content-between align-items-start gap-2">
+                    <div class="o_sdi_header_info">
+                        <div class="small text-muted">
+                            Active user:
                             <strong t-if="selectedUser"><t t-out="selectedUser.name"/> (<t t-out="selectedUser.login"/>)</strong>
                             <span t-if="!selectedUser">-</span>
                             <button
                                 type="button"
                                 class="btn btn-sm btn-outline-primary ms-2"
-                                title="Abrir permisos del usuario"
+                                title="Open user permissions"
                                 t-att-disabled="!selectedUser"
                                 t-on-click="openSelectedUser">
-                                <i class="fa fa-list me-1"/>Abrir permisos
+                                <i class="fa fa-list me-1"/>Open permissions
                             </button>
                         </div>
                         <div class="small text-muted" t-if="state.auditUser">
-                            Compañía activa:
+                            Default company:
                             <strong t-if="state.auditUser.active_company"><t t-out="state.auditUser.active_company.name"/></strong>
                             <span t-if="!state.auditUser.active_company">-</span>
                             <button
                                 type="button"
                                 class="btn btn-sm btn-outline-primary ms-2"
-                                title="Abrir compañía"
+                                title="Open company"
                                 t-att-disabled="!state.auditUser.active_company"
                                 t-on-click="() => this.openCompanyPopup(state.auditUser.active_company.id)">
-                                <i class="fa fa-external-link me-1"/>Abrir compañía
+                                <i class="fa fa-external-link me-1"/>Open company
                             </button>
                         </div>
                         <div class="small text-muted mt-1" t-if="state.auditUser">
-                            <span class="ms-2">Compañías permitidas:</span>
-                            <strong><t t-out="auditCompanyNames"/></strong>
+                            <span>Allowed companies:</span>
+                            <strong class="ms-1"><t t-out="auditCompanyNames"/></strong>
                             <button
                                 type="button"
                                 class="btn btn-sm btn-outline-primary ms-2"
-                                title="Ver compañías permitidas"
+                                title="Show allowed companies"
                                 t-att-disabled="!(state.auditUser.companies || []).length"
                                 t-on-click="openAllowedCompanies">
-                                <i class="fa fa-list me-1"/>Ver compañías
+                                <i class="fa fa-list me-1"/>Show companies
                             </button>
                         </div>
+                        <div class="small text-muted mt-1" t-if="state.auditUser and state.auditUser.companies.length > 1">
+                            Audit with these active companies:
+                            <div
+                                t-foreach="state.auditUser.companies"
+                                t-as="company"
+                                t-key="company.id"
+                                class="form-check form-check-inline ms-2 mb-0">
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    t-att-id="'o_sdi_company_' + company.id"
+                                    t-att-checked="state.companyIds.includes(company.id)"
+                                    t-att-disabled="state.loading or isOnlyCompany(company.id)"
+                                    t-on-change="() => this.onCompanyToggle(company.id)"
+                                />
+                                <label class="form-check-label" t-att-for="'o_sdi_company_' + company.id"><t t-out="company.name"/></label>
+                            </div>
+                        </div>
                         <div class="small text-muted">
-                            Modelo seleccionado:
+                            Selected model:
                             <strong t-if="selectedModelInfo"><t t-out="selectedModelInfo.name"/> (<t t-out="selectedModelInfo.model"/>)</strong>
-                            <span t-if="!selectedModelInfo">Sin seleccionar</span>
+                            <span t-if="!selectedModelInfo">Not selected</span>
                             <button
                                 type="button"
                                 class="btn btn-sm btn-outline-primary ms-2"
-                                title="Abrir modelo"
+                                title="Open model"
                                 t-att-disabled="!selectedModelInfo"
                                 t-on-click="openSelectedModel">
-                                <i class="fa fa-external-link me-1"/>Abrir modelo
+                                <i class="fa fa-external-link me-1"/>Open model
                             </button>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="o_security_audit_body d-flex flex-grow-1 overflow-hidden">
-                <aside class="o_security_audit_sidebar border-end bg-white">
-                    <div class="p-3 border-bottom">
-                        <h6 class="mb-0 fw-bold">Modelos relacionados</h6>
-                    </div>
-                    <div class="p-3 border-bottom">
-                        <input
-                            type="text"
-                            class="form-control"
-                            placeholder="Buscar modelo..."
-                            t-model="state.modelSearch"
-                        />
-                    </div>
-                    <div class="list-group list-group-flush o_security_audit_sidebar_list">
+                    <div class="o_sdi_header_actions d-flex flex-wrap justify-content-end align-items-center gap-2">
                         <button
-                            t-foreach="filteredModels"
-                            t-as="model"
-                            t-key="model.id"
                             type="button"
-                            class="list-group-item list-group-item-action"
-                            t-att-class="state.selectedModel === model.model ? 'active' : ''"
-                            t-on-click="() => this.onModelSelect(model.model)">
-                            <div class="fw-semibold"><t t-out="model.name"/></div>
-                            <div class="small opacity-75"><t t-out="model.model"/></div>
-                            <div class="mt-1">
-                                <span t-if="model.from_access" class="badge rounded-pill o_sdi_badge_access me-1">Access</span>
-                                <span t-if="!model.from_access" class="badge rounded-pill o_sdi_badge_no_access me-1">Sin acceso</span>
-                                <span t-if="model.from_rules" class="badge rounded-pill o_sdi_badge_rules">Rules</span>
-                            </div>
+                            class="btn btn-sm btn-outline-secondary"
+                            title="Reload audit"
+                            t-att-disabled="state.loading"
+                            t-on-click="reloadAudit">
+                            <i class="fa fa-refresh me-1"/>Reload
                         </button>
-                        <div t-if="!filteredModels.length" class="p-3 text-muted small">
-                            No hay modelos que coincidan con la busqueda.
-                        </div>
+                        <span class="badge rounded-pill o_sdi_badge_counter">
+                            Models with access: <t t-out="accessibleModelCount"/> / <t t-out="state.models.length"/>
+                        </span>
+                        <span class="badge rounded-pill o_sdi_badge_counter">
+                            User groups: <t t-out="state.groupCount"/>
+                        </span>
                     </div>
-                </aside>
+                </div>
 
                 <main class="o_security_audit_content flex-grow-1 overflow-auto p-3">
                     <div class="alert alert-light border d-flex justify-content-between align-items-center mb-3" role="status">
                         <span>
-                            Contexto actual:
+                            Current context:
                             <strong t-if="selectedUser"> <t t-out="selectedUser.name"/></strong>
-                            <span t-if="!selectedUser"> sin usuario</span>
+                            <span t-if="!selectedUser"> no user</span>
                         </span>
                         <span>
                             <strong t-if="selectedModelInfo"><t t-out="selectedModelInfo.name"/></strong>
                             <span class="text-muted" t-if="selectedModelInfo"> (<t t-out="selectedModelInfo.model"/>)</span>
-                            <span class="text-muted" t-if="!selectedModelInfo">Sin modelo seleccionado</span>
+                            <span class="text-muted" t-if="!selectedModelInfo">No model selected</span>
                         </span>
                     </div>
 
                     <div t-if="state.loading" class="alert alert-info mb-3">
-                        Cargando auditoria de seguridad...
+                        Loading security audit...
                     </div>
 
                     <div t-if="!state.loading and !state.details" class="alert alert-secondary mb-0">
-                        Selecciona un modelo en la barra lateral para ver grupos relacionados, permisos y reglas.
+                        Select a model in the sidebar to see its related groups, permissions and rules.
                     </div>
 
                     <t t-if="state.details">
-                        <div class="alert alert-warning mb-3" role="alert">
-                            <strong>Importante:</strong>
-                            Las reglas de registro no conceden acceso al modelo.
-                            Si no existe permiso en ir.model.access para un modo, ese modo queda bloqueado aunque el dominio de reglas lo permita.
-                        </div>
+                        <section
+                            class="o_sdi_access card mb-4"
+                            t-attf-class="o_sdi_access_{{accessVerdict.level}}"
+                            aria-labelledby="o_sdi_access_title">
+                            <div class="o_sdi_access_header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                <div>
+                                    <h5 id="o_sdi_access_title" class="mb-0 fw-bold">Model access</h5>
+                                    <div class="small text-muted">
+                                        <t t-out="state.details.model.name"/> · ir.model.access
+                                    </div>
+                                </div>
+                                <div class="o_sdi_access_verdict">
+                                    <i t-attf-class="fa {{accessVerdict.icon}} me-2" aria-hidden="true"/><t t-out="accessVerdict.label"/>
+                                </div>
+                            </div>
+                            <div class="o_sdi_access_grid">
+                                <div
+                                    t-foreach="accessTiles"
+                                    t-as="tile"
+                                    t-key="tile.perm"
+                                    class="o_sdi_access_tile"
+                                    t-att-class="tile.allowed ? 'o_sdi_access_tile_yes' : 'o_sdi_access_tile_no'">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="o_sdi_access_icon"><i t-attf-class="fa {{tile.icon}}" aria-hidden="true"/></span>
+                                        <div>
+                                            <div class="o_sdi_access_label"><t t-out="tile.label"/></div>
+                                            <div class="o_sdi_access_state">
+                                                <i t-attf-class="fa {{tile.allowed ? 'fa-check' : 'fa-times'}} me-1" aria-hidden="true"/><t t-out="tile.allowed ? text.allowed : text.denied"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="o_sdi_access_sources">
+                                        <t t-if="tile.allowed">
+                                            <div class="text-muted">Granted by</div>
+                                            <div t-foreach="tile.sources" t-as="source" t-key="source_index"><t t-out="source"/></div>
+                                        </t>
+                                        <div t-else="" class="text-muted">None of the user's groups grants it</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_sdi_access_note small text-muted">
+                                <i class="fa fa-info-circle me-1" aria-hidden="true"/>Record rules only filter: if a permission is denied here, no rule can enable it.
+                            </div>
+                        </section>
+
+                        <section t-if="state.details.record_check_supported" class="o_sdi_record card mb-4" aria-labelledby="o_sdi_record_title">
+                            <div class="o_sdi_access_header">
+                                <h5 id="o_sdi_record_title" class="mb-0 fw-bold">Check a record</h5>
+                                <div class="small text-muted">
+                                    Find out whether the user can access a given record and what prevents it.
+                                </div>
+                                <div class="o_sdi_record_search d-flex align-items-center gap-2 mt-2">
+                                    <i class="fa fa-search text-muted" aria-hidden="true"/>
+                                    <div class="o_sdi_user_select flex-grow-1">
+                                        <UserAutoComplete
+                                            t-key="state.recordInputKey"
+                                            id="'o_sdi_record'"
+                                            value="state.record ? state.record.name : ''"
+                                            sources="recordSources"
+                                            autoSelect="true"
+                                            placeholder="text.recordPlaceholder"
+                                            onSelect.bind="onRecordSelect"
+                                            onBlur.bind="onRecordInputBlur"
+                                        />
+                                    </div>
+                                    <button
+                                        t-if="state.record"
+                                        type="button"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        title="Remove record"
+                                        t-att-aria-label="text.removeRecord"
+                                        t-on-click="clearRecord">
+                                        <i class="fa fa-times"/>
+                                    </button>
+                                </div>
+                            </div>
+                            <div t-if="state.recordLoading" class="o_sdi_record_body text-muted">Checking...</div>
+                            <div t-if="state.recordCheck and !state.recordCheck.exists" class="o_sdi_record_body text-danger">
+                                The record no longer exists.
+                            </div>
+                            <t t-if="state.recordCheck and state.recordCheck.exists">
+                                <div t-if="state.recordCheck.archived or state.recordCheck.inactive_company" class="o_sdi_record_body">
+                                    <div t-if="state.recordCheck.archived" class="alert alert-warning py-2 mb-2">
+                                        <i class="fa fa-archive me-1" aria-hidden="true"/>It is archived: it is not listed unless you filter by archived records.
+                                    </div>
+                                    <div t-if="state.recordCheck.inactive_company" class="alert alert-warning py-2 mb-0">
+                                        <i class="fa fa-building me-1" aria-hidden="true"/><t t-if="state.recordCheck.inactive_company.allowed">The company of the record is not active in this audit. Tick it above to check the record with it:</t>
+                                        <t t-else="">The user has no access to the company of the record:</t>
+                                        <strong class="ms-1" t-out="state.recordCheck.inactive_company.name"/>
+                                    </div>
+                                </div>
+                                <div class="o_sdi_access_grid">
+                                    <div
+                                        t-foreach="recordTiles"
+                                        t-as="tile"
+                                        t-key="tile.mode"
+                                        class="o_sdi_access_tile"
+                                        t-att-class="tile.allowed ? 'o_sdi_access_tile_yes' : 'o_sdi_access_tile_no'">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="o_sdi_access_icon"><i t-attf-class="fa {{tile.icon}}" aria-hidden="true"/></span>
+                                            <div>
+                                                <div class="o_sdi_access_label"><t t-out="tile.label"/></div>
+                                                <div class="o_sdi_access_state">
+                                                    <i t-attf-class="fa {{tile.allowed ? 'fa-check' : 'fa-times'}} me-1" aria-hidden="true"/><t t-out="tile.allowed ? text.can : text.cannot"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div t-if="tile.reasons.length" class="o_sdi_access_sources">
+                                            <div t-foreach="tile.reasons" t-as="reason" t-key="reason_index"><t t-out="reason"/></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div t-if="recordRules.length" class="o_sdi_record_body table-responsive">
+                                    <table class="table table-sm align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Rule</th>
+                                                <th>Scope</th>
+                                                <th class="text-center">Read</th>
+                                                <th class="text-center">Write</th>
+                                                <th class="text-center">Delete</th>
+                                                <th/>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="recordRules" t-as="rule" t-key="rule.key">
+                                                <td>
+                                                    <div class="fw-semibold"><t t-out="rule.name"/></div>
+                                                    <code class="small"><t t-out="rule.domain"/></code>
+                                                </td>
+                                                <td>
+                                                    <t t-out="rule.is_global ? text.global : rule.groups.join(', ')"/>
+                                                    <div t-if="rule.inherited_from" class="small text-muted">Inherited from <t t-out="rule.inherited_from"/></div>
+                                                </td>
+                                                <td t-foreach="['read', 'write', 'unlink']" t-as="mode" t-key="mode" class="text-center">
+                                                    <t t-set="result" t-value="ruleResult(rule.results[mode])"/>
+                                                    <span t-att-class="result.css" t-att-title="result.label">
+                                                        <i t-if="result.icon" t-attf-class="fa {{result.icon}}" aria-hidden="true"/>
+                                                        <t t-else="">-</t>
+                                                        <span class="visually-hidden"><t t-out="result.label"/></span>
+                                                    </span>
+                                                </td>
+                                                <td class="text-end">
+                                                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() => this.openRulePopup(rule.id)">Show rule</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="small text-muted mt-2">
+                                        The record must match every global rule and at least one of the user's group rules.
+                                        <t t-if="recordRules.some((rule) => rule.inherited_from)">Rules inherited from parent models (_inherits) apply as well, in every mode.</t>
+                                    </div>
+                                </div>
+                            </t>
+                        </section>
 
                         <div class="card mb-3">
                             <div class="card-header bg-light fw-semibold">
-                                Acceso al modelo (ir.model.access)
-                            </div>
-                            <div class="card-body d-flex flex-wrap gap-2">
-                                <span class="badge rounded-pill" t-att-class="state.details.access_summary.perm_read ? 'o_sdi_badge_access' : 'o_sdi_badge_no_access'">Read: <t t-out="state.details.access_summary.perm_read ? 'Si' : 'No'"/></span>
-                                <span class="badge rounded-pill" t-att-class="state.details.access_summary.perm_write ? 'o_sdi_badge_access' : 'o_sdi_badge_no_access'">Write: <t t-out="state.details.access_summary.perm_write ? 'Si' : 'No'"/></span>
-                                <span class="badge rounded-pill" t-att-class="state.details.access_summary.perm_create ? 'o_sdi_badge_access' : 'o_sdi_badge_no_access'">Create: <t t-out="state.details.access_summary.perm_create ? 'Si' : 'No'"/></span>
-                                <span class="badge rounded-pill" t-att-class="state.details.access_summary.perm_unlink ? 'o_sdi_badge_access' : 'o_sdi_badge_no_access'">Delete: <t t-out="state.details.access_summary.perm_unlink ? 'Si' : 'No'"/></span>
-                            </div>
-                        </div>
-
-                        <div class="card mb-3">
-                            <div class="card-header bg-light fw-semibold">
-                                Grupos del usuario relacionados con el modelo
+                                User groups related to the model
                             </div>
                             <div class="card-body">
                                 <div class="table-responsive" t-if="state.details.related_groups.length">
                                     <table class="table table-sm table-striped align-middle mb-0">
                                         <thead>
                                             <tr>
-                                                <th>Grupo</th>
-                                                <th>Categoria</th>
+                                                <th>Group</th>
+                                                <th>Category</th>
                                                 <th>Read</th>
                                                 <th>Write</th>
                                                 <th>Create</th>
                                                 <th>Delete</th>
-                                                <th>Accion</th>
+                                                <th>Action</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -217,7 +392,7 @@
                                                 <td><i t-att-class="group.perm_unlink ? 'fa fa-check text-success' : 'fa fa-times text-danger'"/></td>
                                                 <td>
                                                     <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() => this.openGroupPopup(group.id)">
-                                                        Ver grupo
+                                                        Show group
                                                     </button>
                                                 </td>
                                             </tr>
@@ -225,14 +400,14 @@
                                     </table>
                                 </div>
                                 <div class="alert alert-light border mb-0" t-if="!state.details.related_groups.length">
-                                    Este modelo no tiene grupos del usuario relacionados por accesos o reglas.
+                                    None of the user's groups is related to this model through access rights or rules.
                                 </div>
                             </div>
                         </div>
 
                         <div class="card mb-3">
                             <div class="card-header bg-light fw-semibold">
-                                Menus relacionados con el modelo
+                                Menus related to the model
                             </div>
                             <div class="card-body">
                                 <div class="table-responsive" t-if="state.details.menus.length">
@@ -240,8 +415,8 @@
                                         <thead>
                                             <tr>
                                                 <th>Menu</th>
-                                                <th>Accion</th>
-                                                <th>Visible para el usuario</th>
+                                                <th>Action</th>
+                                                <th>Visible to the user</th>
                                                 <th></th>
                                             </tr>
                                         </thead>
@@ -252,21 +427,21 @@
                                                     <div class="small text-muted"><t t-out="menu.complete_name"/></div>
                                                 </td>
                                                 <td>
-                                                    <div><t t-out="menu.action_name"/></div>
-                                                    <div class="small text-muted"><t t-out="menu.action_type"/></div>
+                                                    <div><t t-out="menu.action_name || '-'"/></div>
+                                                    <div class="small text-muted"><t t-out="menu.action_type || ''"/></div>
                                                 </td>
                                                 <td>
                                                     <span class="badge rounded-pill" t-att-class="menu.visible ? 'o_sdi_badge_access' : 'o_sdi_badge_no_access'">
-                                                        <t t-out="menu.visible ? 'Si' : 'No'"/>
+                                                        <t t-out="menu.visible ? text.yes : text.no"/>
                                                     </span>
                                                 </td>
                                                 <td>
                                                     <button
                                                         type="button"
                                                         class="btn btn-sm btn-outline-primary"
-                                                        title="Abrir menu"
+                                                        title="Open menu"
                                                         t-on-click="() => this.openMenuPopup(menu.id)">
-                                                        <i class="fa fa-external-link me-1"/>Ver menu
+                                                        <i class="fa fa-external-link me-1"/>Show menu
                                                     </button>
                                                 </td>
                                             </tr>
@@ -274,7 +449,7 @@
                                     </table>
                                 </div>
                                 <div class="alert alert-light border mb-0" t-if="!state.details.menus.length">
-                                    No hay menus relacionados con este modelo.
+                                    There are no menus related to this model.
                                 </div>
                             </div>
                         </div>
@@ -286,63 +461,74 @@
                             t-as="modeRow"
                             t-key="state.selectedModel + '-' + modeRow.mode">
                             <div class="card-header d-flex justify-content-between align-items-center bg-light">
-                                <span class="fw-semibold">Reglas de registro - <t t-out="modeLabel(modeRow.mode)"/></span>
-                                <span class="badge rounded-pill o_sdi_badge_rulecount">Reglas: <t t-out="modeRow.payload.rule_count"/></span>
+                                <span class="fw-semibold">Record rules - <t t-out="modeLabel(modeRow.mode)"/></span>
+                                <span class="badge rounded-pill o_sdi_badge_rulecount">Rules: <t t-out="modeRow.payload.rule_count"/></span>
                             </div>
                             <div class="card-body">
                                 <div t-if="!modeRow.payload.has_model_access" class="alert alert-danger py-2" role="alert">
-                                    Este modo no tiene permiso de acceso al modelo.
-                                    El dominio de reglas puede filtrarse, pero no habilita el acceso.
+                                    The user has no access to the model in this mode. The rule domain can filter records, but it does not grant access.
+                                </div>
+
+                                <div t-if="modeRow.payload.effective_user_domain_error" class="alert alert-danger py-2" role="alert">
+                                    Some rule cannot be evaluated for this user, so Odoo will also fail in this mode. Check the rules highlighted in the table.
                                 </div>
 
                                 <div class="row g-3 mb-3">
                                     <div class="col-lg-6">
-                                        <label class="form-label fw-semibold mb-1">Dominio global (AND)</label>
+                                        <label class="form-label fw-semibold mb-1">Global domain (AND)</label>
                                         <DomainSelector
                                             t-key="'global-' + state.selectedUserId + '-' + state.selectedModel + '-' + modeRow.mode + '-' + modeRow.payload.global_domain"
-                                            t-if="state.selectedModel &amp;&amp; modeRow.payload.domain_selector_supported"
+                                            t-if="state.selectedModel &amp;&amp; modeRow.payload.domain_selector_supported &amp;&amp; !modeRow.payload.global_domain_error"
                                             resModel="state.selectedModel"
                                             domain="modeRow.payload.global_domain"
                                             readonly="true"
                                             isDebugMode="!!env.debug"
                                             className="'o_read_mode d-block'"
                                         />
-                                        <code t-if="!modeRow.payload.domain_selector_supported"><t t-out="modeRow.payload.global_domain"/></code>
-                                        <div class="mt-1" t-if="modeRow.payload.global_count !== false">
+                                        <code t-if="!modeRow.payload.domain_selector_supported and !modeRow.payload.global_domain_error"><t t-out="modeRow.payload.global_domain"/></code>
+                                        <div class="mt-1 small" t-if="modeRow.payload.global_count.status !== 'unsupported'">
+                                            <span class="text-muted me-2">Match the domain:</span>
                                             <button
+                                                t-if="canOpenCount(modeRow.payload.global_count)"
                                                 type="button"
                                                 class="btn btn-sm btn-outline-secondary"
-                                                t-on-click="() => this.openDomainRecords(modeRow.payload.global_domain_list, modeLabel(modeRow.mode) + ' - Global')">
-                                                <t t-out="modeRow.payload.global_count"/> registros
+                                                title="The list opens with your permissions and companies, not those of the audited user: the number may differ"
+                                                t-on-click="() => this.openDomainRecords(modeRow.payload.global_domain_list, modeLabel(modeRow.mode) + ' - ' + text.global)">
+                                                <t t-out="countLabel(modeRow.payload.global_count)"/>
                                             </button>
+                                            <span t-else="" class="text-danger"><t t-out="countLabel(modeRow.payload.global_count)"/></span>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
-                                        <label class="form-label fw-semibold mb-1">Dominio de todos los grupos del usuario (OR)</label>
+                                        <label class="form-label fw-semibold mb-1">Domain of all the user's groups (OR)</label>
                                         <DomainSelector
                                             t-key="'groups-' + state.selectedUserId + '-' + state.selectedModel + '-' + modeRow.mode + '-' + modeRow.payload.user_groups_domain"
-                                            t-if="state.selectedModel &amp;&amp; modeRow.payload.domain_selector_supported"
+                                            t-if="state.selectedModel &amp;&amp; modeRow.payload.domain_selector_supported &amp;&amp; !modeRow.payload.user_groups_domain_error"
                                             resModel="state.selectedModel"
                                             domain="modeRow.payload.user_groups_domain"
                                             readonly="true"
                                             isDebugMode="!!env.debug"
                                             className="'o_read_mode d-block'"
                                         />
-                                        <code t-if="!modeRow.payload.domain_selector_supported"><t t-out="modeRow.payload.user_groups_domain"/></code>
-                                        <div class="mt-1" t-if="modeRow.payload.user_groups_count !== false">
+                                        <code t-if="!modeRow.payload.domain_selector_supported and !modeRow.payload.user_groups_domain_error"><t t-out="modeRow.payload.user_groups_domain"/></code>
+                                        <div class="mt-1 small" t-if="modeRow.payload.user_groups_count.status !== 'unsupported'">
+                                            <span class="text-muted me-2">Match the domain:</span>
                                             <button
+                                                t-if="canOpenCount(modeRow.payload.user_groups_count)"
                                                 type="button"
                                                 class="btn btn-sm btn-outline-secondary"
-                                                t-on-click="() => this.openDomainRecords(modeRow.payload.user_groups_domain_list, modeLabel(modeRow.mode) + ' - Grupos')">
-                                                <t t-out="modeRow.payload.user_groups_count"/> registros
+                                                title="The list opens with your permissions and companies, not those of the audited user: the number may differ"
+                                                t-on-click="() => this.openDomainRecords(modeRow.payload.user_groups_domain_list, modeLabel(modeRow.mode) + ' - ' + text.groups)">
+                                                <t t-out="countLabel(modeRow.payload.user_groups_count)"/>
                                             </button>
+                                            <span t-else="" class="text-danger"><t t-out="countLabel(modeRow.payload.user_groups_count)"/></span>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
-                                        <label class="form-label fw-semibold mb-1">Dominio teórico del usuario (global AND grupos)</label>
+                                        <label class="form-label fw-semibold mb-1">Theoretical domain of the user (global AND groups AND inherited)</label>
                                         <DomainSelector
                                             t-key="'effective-' + state.selectedUserId + '-' + state.selectedModel + '-' + modeRow.mode + '-' + modeRow.payload.effective_user_domain"
-                                            t-if="state.selectedModel &amp;&amp; modeRow.payload.domain_selector_supported"
+                                            t-if="state.selectedModel &amp;&amp; modeRow.payload.domain_selector_supported &amp;&amp; !modeRow.payload.effective_user_domain_error"
                                             resModel="state.selectedModel"
                                             domain="modeRow.payload.effective_user_domain"
                                             readonly="true"
@@ -350,19 +536,23 @@
                                             className="'o_read_mode d-block'"
                                         />
                                         <div t-if="!modeRow.payload.domain_selector_supported" class="alert alert-light border py-2">
-                                            Este modelo no tiene campos seleccionables para representar el dominio visualmente.
+                                            This model has no selectable fields to represent the domain visually.
                                         </div>
-                                        <div class="small text-muted mt-1">
-                                            <strong>Texto:</strong>
-                                            <code><t t-out="modeRow.payload.effective_user_domain"/></code>
+                                        <div class="small text-muted mt-1" t-if="!modeRow.payload.effective_user_domain_error">
+                                            <strong>Text:</strong>
+                                            <code class="ms-1"><t t-out="modeRow.payload.effective_user_domain"/></code>
                                         </div>
-                                        <div class="mt-1" t-if="modeRow.payload.effective_user_count !== false">
+                                        <div class="mt-1 small" t-if="modeRow.payload.effective_user_count.status !== 'unsupported'">
+                                            <span class="text-muted me-2">Match the domain and the user can read them:</span>
                                             <button
+                                                t-if="canOpenCount(modeRow.payload.effective_user_count)"
                                                 type="button"
                                                 class="btn btn-sm btn-outline-secondary"
-                                                t-on-click="() => this.openDomainRecords(modeRow.payload.effective_user_domain_list, modeLabel(modeRow.mode) + ' - Teórico')">
-                                                <t t-out="modeRow.payload.effective_user_count"/> registros
+                                                title="The list opens with your permissions and companies, not those of the audited user: the number may differ"
+                                                t-on-click="() => this.openDomainRecords(modeRow.payload.effective_user_domain_list, modeLabel(modeRow.mode) + ' - ' + text.theoretical)">
+                                                <t t-out="countLabel(modeRow.payload.effective_user_count)"/>
                                             </button>
+                                            <span t-else="" class="text-danger"><t t-out="countLabel(modeRow.payload.effective_user_count)"/></span>
                                         </div>
                                     </div>
                                 </div>
@@ -371,30 +561,34 @@
                                     <table class="table table-sm table-hover align-middle mb-0">
                                         <thead>
                                             <tr>
-                                                <th>Regla</th>
-                                                <th>Alcance</th>
-                                                <th>Grupos</th>
-                                                <th>Dominio</th>
-                                                <th>Accion</th>
+                                                <th>Rule</th>
+                                                <th>Scope</th>
+                                                <th>Groups</th>
+                                                <th>Domain</th>
+                                                <th>Action</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr t-foreach="modeRow.payload.rules" t-as="rule" t-key="rule.id">
+                                            <tr t-foreach="modeRow.payload.rules" t-as="rule" t-key="(rule.inherited_from || '') + '-' + rule.id" t-att-class="rule.error ? 'table-danger' : ''">
                                                 <td class="fw-semibold"><t t-out="rule.name"/></td>
                                                 <td>
                                                     <span class="badge" t-att-class="rule.is_global ? 'o_sdi_badge_scope_global' : 'o_sdi_badge_scope_group'">
-                                                        <t t-out="rule.is_global ? 'Global' : 'Grupo'"/>
+                                                        <t t-out="rule.is_global ? text.global : text.group"/>
                                                     </span>
+                                                    <div t-if="rule.inherited_from" class="small text-muted">Inherited from <t t-out="rule.inherited_from"/></div>
                                                 </td>
                                                 <td><t t-out="(rule.groups || []).join(', ') || '-'"/></td>
-                                                <td><code><t t-out="rule.domain"/></code></td>
+                                                <td>
+                                                    <code><t t-out="rule.domain"/></code>
+                                                    <div t-if="rule.error" class="small text-danger"><t t-out="rule.error"/></div>
+                                                </td>
                                                 <td>
                                                     <button
                                                         type="button"
                                                         class="btn btn-sm btn-outline-primary"
-                                                        title="Abrir regla"
+                                                        title="Open rule"
                                                         t-on-click="() => this.openRulePopup(rule.id)">
-                                                        <i class="fa fa-external-link me-1"/>Ver regla
+                                                        <i class="fa fa-external-link me-1"/>Show rule
                                                     </button>
                                                 </td>
                                             </tr>
@@ -402,7 +596,7 @@
                                     </table>
                                 </div>
                                 <div class="alert alert-light border mb-0" t-if="!modeRow.payload.rules.length">
-                                    No hay reglas aplicables para este modo.
+                                    There are no rules for this mode.
                                 </div>
                             </div>
                         </div>
@@ -410,5 +604,17 @@
                 </main>
             </div>
         </div>
+    </t>
+
+    <t t-name="security_domain_audit.UserOption">
+        <t t-if="option.unselectable">
+            <span class="fst-italic text-muted"><t t-out="option.label"/></span>
+        </t>
+        <t t-else="">
+            <span t-att-class="option.isCurrent ? 'fw-bold' : ''"><t t-out="option.label"/></span>
+            <span class="small opacity-75 ms-1">(<t t-out="option.login"/>)</span>
+            <span t-if="option.isPortal" class="badge text-bg-info ms-2">Portal</span>
+            <i t-if="option.isRecent" class="fa fa-history ms-2 opacity-75" title="Recently audited"/>
+        </t>
     </t>
 </templates>

@@ -3,8 +3,13 @@
     min-height: 0;
 }
 
-.o_security_audit_body {
+.o_security_audit_main {
+    min-width: 0;
     min-height: 0;
+}
+
+.o_sdi_sidebar_section {
+    flex: 0 0 auto;
 }
 
 .o_security_audit_sidebar {
@@ -44,9 +49,27 @@
     color: #ffffff;
 }
 
+.o_sdi_badge_partial {
+    background: #b45309;
+    color: #ffffff;
+}
+
 .o_sdi_badge_no_access {
     background: #b91c1c;
     color: #ffffff;
+}
+
+.o_sdi_perm_badge_on {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.o_sdi_perm_badge_off {
+    background: transparent;
+    color: #9ca3af;
+    border: 1px dashed #d1d5db;
+    text-decoration: line-through;
 }
 
 .o_sdi_mode_denied {
@@ -80,12 +103,125 @@
 }
 
 @media (max-width: 991.98px) {
-    .o_security_audit_body {
+    .o_security_audit_view {
         flex-direction: column;
+        overflow-y: auto;
     }
 
     .o_security_audit_sidebar {
         width: 100%;
         max-width: none;
+        max-height: 60vh;
     }
+
+    .o_security_audit_main {
+        overflow: visible !important;
+    }
+}
+
+.o_sdi_user_select {
+    .o-autocomplete--input {
+        width: 100%;
+    }
+
+    .o-autocomplete--dropdown-menu {
+        max-height: 50vh;
+        min-width: 20rem;
+        max-width: 90vw;
+        overflow-y: auto;
+    }
+}
+
+.o_sdi_access {
+    --o-sdi-access-color: #b45309;
+    border: 1px solid #d1d5db;
+    border-top: 4px solid var(--o-sdi-access-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+    &.o_sdi_access_full {
+        --o-sdi-access-color: #166534;
+    }
+
+    &.o_sdi_access_none {
+        --o-sdi-access-color: #b91c1c;
+    }
+}
+
+.o_sdi_access_header {
+    padding: 1rem 1.25rem;
+}
+
+.o_sdi_access_verdict {
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    background: var(--o-sdi-access-color);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.o_sdi_access_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.75rem;
+    padding: 0 1.25rem 1rem;
+}
+
+.o_sdi_access_tile {
+    --o-sdi-tile-color: #166534;
+    padding: 0.9rem;
+    border: 1px solid var(--o-sdi-tile-color);
+    border-radius: 0.5rem;
+    background: #f0fdf4;
+
+    &.o_sdi_access_tile_no {
+        --o-sdi-tile-color: #b91c1c;
+        background: #fef2f2;
+    }
+}
+
+.o_sdi_access_icon {
+    display: flex;
+    flex: 0 0 2.5rem;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--o-sdi-tile-color);
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.o_sdi_access_label {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.o_sdi_access_state {
+    color: var(--o-sdi-tile-color);
+    font-weight: 600;
+}
+
+.o_sdi_access_sources {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.o_sdi_access_note {
+    padding: 0.6rem 1.25rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.o_sdi_record {
+    border: 1px solid #d1d5db;
+}
+
+.o_sdi_record_search {
+    max-width: 36rem;
+}
+
+.o_sdi_record_body {
+    padding: 0 1.25rem 1rem;
 }
