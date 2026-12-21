@@ -19,7 +19,6 @@
         'web.assets_backend': [
             'report_pdf_preview/static/src/js/action_service.js',
             'report_pdf_preview/static/src/xml/report_action.xml',
-
         ]
     }
 }

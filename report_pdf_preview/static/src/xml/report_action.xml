@@ -4,10 +4,14 @@
     <t t-inherit-mode="extension" t-inherit="web.ReportAction">
         <xpath expr="//button[@t-on-click='print']" position="after">
             <t t-if="props.action.context and props.action.context.pdf_preview">
-                <button t-on-click="toggleReportFormat" type="button" class="btn btn-primary" title="Change">Cambiar formato</button>
+                <button t-on-click="toggleReportFormat" type="button" class="btn btn-primary" title="Switch format" t-att-disabled="previewState.loading">
+                    <i t-if="previewState.loading" class="fa fa-spinner fa-spin me-1"/>
+                    <t t-if="previewState.loading">Loading…</t>
+                    <t t-elif="previewState.isPdf">View HTML</t>
+                    <t t-else="">View PDF</t>
+                </button>
             </t>
         </xpath>
     </t>
-
 
 </templates>

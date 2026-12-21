@@ -1,0 +1,44 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* report_pdf_preview
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+
+#. module: report_pdf_preview
+#. odoo-javascript
+#: code:addons/report_pdf_preview/static/src/xml/report_action.xml:0
+msgid "Loading…"
+msgstr "Cargando…"
+
+#. module: report_pdf_preview
+#. odoo-javascript
+#: code:addons/report_pdf_preview/static/src/xml/report_action.xml:0
+msgid "Switch format"
+msgstr "Cambiar formato"
+
+#. module: report_pdf_preview
+#. odoo-javascript
+#: code:addons/report_pdf_preview/static/src/xml/report_action.xml:0
+msgid "View HTML"
+msgstr "Ver HTML"
+
+#. module: report_pdf_preview
+#. odoo-javascript
+#: code:addons/report_pdf_preview/static/src/xml/report_action.xml:0
+msgid "View PDF"
+msgstr "Ver PDF"
+
+#. module: report_pdf_preview
+#: model:ir.model.fields,field_description:report_pdf_preview.field_res_users__pdf_debug_mode
+msgid "PDF Debug Mode"
+msgstr "Modo vista previa PDF"
+
+#. module: report_pdf_preview
+#: model:ir.model,name:report_pdf_preview.model_res_users
+msgid "User"
+msgstr "Usuario"
