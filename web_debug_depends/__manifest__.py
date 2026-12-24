@@ -2,7 +2,7 @@
 {
     'name': 'Web Debug Depends',
     'summary': 'Muestra los @api.depends en el tooltip de debug de los campos.',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'category': 'Development Tools',
     'author': 'Miguel Vázquez <mendezmiguel0238@gmail.com>',
     'website': 'https://github.com/mendezmiguel225',

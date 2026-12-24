@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Tests y linters
+.coverage
+.pytest_cache/
+.ruff_cache/
+
+# JavaScript
+node_modules/
+
+# Editores y sistema
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Restos de merges y parches
+*.orig
+*.rej

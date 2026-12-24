@@ -1,0 +1,22 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_debug_depends
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+
+#. module: web_debug_depends
+#. odoo-javascript
+#: code:addons/web_debug_depends/static/src/xml/field_tooltip.xml:0
+msgid "Depends:"
+msgstr "Depende de:"
+
+#. module: web_debug_depends
+#. odoo-javascript
+#: code:addons/web_debug_depends/static/src/xml/field_tooltip.xml:0
+msgid "Store:"
+msgstr "Almacenado:"
