@@ -50,7 +50,6 @@ export class SecurityDomainAudit extends Component {
         const savedSelection = this._getSavedSelection();
         this.state = useState({
             loading: true,
-            users: [],
             userInputKey: 0,
             groupCount: 0,
             models: [],
@@ -58,7 +57,7 @@ export class SecurityDomainAudit extends Component {
             onlyAccessible: false,
             onlyWithoutRules: false,
             permFilters: [],
-            selectedUserId: savedSelection.userId || false,
+            selectedUser: null,
             selectedModel: savedSelection.model || false,
             auditUser: null,
             companyIds: [],
@@ -74,7 +73,7 @@ export class SecurityDomainAudit extends Component {
 
         // Sin bloquear el primer pintado: el detalle puede ser lento
         onMounted(() => {
-            this._loadUsers();
+            this._loadInitialUser();
         });
     }
 
@@ -184,59 +183,50 @@ export class SecurityDomainAudit extends Component {
         );
     }
 
+    get selectedUserId() {
+        return this.state.selectedUser?.id || false;
+    }
+
     get selectedUserLabel() {
-        const user = this.selectedUser;
+        const user = this.state.selectedUser;
         return user ? `${user.name} (${user.login})` : "";
     }
 
     get userSources() {
         return [
             {
-                options: (request) => this._getUserOptions(request),
+                placeholder: _t("Searching..."),
+                options: (request) => this._searchUsers(request),
                 optionTemplate: "security_domain_audit.UserOption",
             },
         ];
     }
 
-    _getUserOptions(request) {
-        const normalize = (text) => unaccent(text || "", false);
-        const terms = normalize(request).split(/\s+/).filter(Boolean);
-        const toOption = (user, isRecent = false) => ({
-            userId: user.id,
+    /** La búsqueda se hace en el servidor: puede haber miles de usuarios. */
+    async _searchUsers(request) {
+        const recentIds = request
+            ? []
+            : this._getRecentUserIds().filter((id) => id !== this.selectedUserId);
+        let result;
+        try {
+            result = await this.orm.call(AUDIT_MODEL, "search_audit_users", [request, recentIds]);
+        } catch {
+            return [{ label: _t("Unable to search users"), unselectable: true }];
+        }
+        const options = result.users.map((user) => ({
+            user,
             label: user.name,
             login: user.login,
             isPortal: user.share,
-            isRecent,
-            isCurrent: user.id === this.state.selectedUserId,
-        });
-        if (!terms.length) {
-            const recent = this._getRecentUserIds()
-                .filter((id) => id !== this.state.selectedUserId)
-                .map((id) => this.state.users.find((user) => user.id === id))
-                .filter(Boolean);
-            return [
-                ...recent.map((user) => toOption(user, true)),
-                ...this.state.users
-                    .filter((user) => !recent.includes(user))
-                    .map((user) => toOption(user)),
-            ];
+            isRecent: recentIds.includes(user.id),
+            isCurrent: user.id === this.selectedUserId,
+        }));
+        if (!options.length) {
+            options.push({ label: _t("No users match the search"), unselectable: true });
+        } else if (result.has_more) {
+            options.push({ label: _t("Type to find more users..."), unselectable: true });
         }
-        const options = this.state.users
-            .filter((user) => {
-                const text = normalize(`${user.name} ${user.login}`);
-                return terms.every((term) => text.includes(term));
-            })
-            .map((user) => toOption(user));
-        return options.length
-            ? options
-            : [{ label: _t("No users match the search"), unselectable: true }];
-    }
-
-    get selectedUser() {
-        if (!this.state.selectedUserId) {
-            return null;
-        }
-        return this.state.users.find((user) => user.id === this.state.selectedUserId) || null;
+        return options;
     }
 
     get auditCompanyNames() {
@@ -263,12 +253,17 @@ export class SecurityDomainAudit extends Component {
         return labels[mode] || mode;
     }
 
-    async _loadUsers() {
+    /** Carga el último usuario revisado o, si ya no está disponible, el primero. */
+    async _loadInitialUser() {
         const loadSequence = ++this.loadSequence;
         this.state.loading = true;
+        const { userId } = this._getSavedSelection();
         let users = [];
         try {
-            users = await this.orm.call(AUDIT_MODEL, "get_audit_users", []);
+            ({ users } = await this.orm.call(AUDIT_MODEL, "search_audit_users", [], {
+                first_ids: userId ? [userId] : [],
+                limit: 1,
+            }));
         } catch {
             this.notification.add(_t("Unable to load users for the security auditor."), {
                 type: "danger",
@@ -278,7 +273,6 @@ export class SecurityDomainAudit extends Component {
             }
             return;
         }
-        this.state.users = users;
         if (loadSequence !== this.loadSequence) {
             return;
         }
@@ -286,10 +280,8 @@ export class SecurityDomainAudit extends Component {
             this.state.loading = false;
             return;
         }
-        const savedSelection = this._getSavedSelection();
-        const selectedUser = users.find((user) => user.id === savedSelection.userId);
-        this.state.selectedUserId = selectedUser ? selectedUser.id : users[0].id;
-        await this._loadUserPayload(this.state.selectedUserId);
+        this.state.selectedUser = users[0];
+        await this._loadUserPayload(users[0].id);
     }
 
     async _loadUserPayload(userId) {
@@ -349,7 +341,7 @@ export class SecurityDomainAudit extends Component {
     }
 
     async _reloadDetails() {
-        if (!this.state.selectedUserId || !this.state.selectedModel) {
+        if (!this.selectedUserId || !this.state.selectedModel) {
             this.state.details = null;
             return;
         }
@@ -357,7 +349,7 @@ export class SecurityDomainAudit extends Component {
         this.state.loading = true;
         try {
             const details = await this.orm.call(AUDIT_MODEL, "get_model_details", [
-                this.state.selectedUserId,
+                this.selectedUserId,
                 this.state.selectedModel,
                 [...this.state.companyIds],
             ]);
@@ -461,7 +453,7 @@ export class SecurityDomainAudit extends Component {
         this.state.recordLoading = true;
         try {
             const result = await this.orm.call(AUDIT_MODEL, "check_record", [
-                this.state.selectedUserId,
+                this.selectedUserId,
                 this.state.selectedModel,
                 this.state.record.id,
                 [...this.state.companyIds],
@@ -557,10 +549,7 @@ export class SecurityDomainAudit extends Component {
         return ["ok", "limit", "too_many"].includes(count.status);
     }
 
-    async onUserSelect(userId) {
-        if (!userId || userId === this.state.selectedUserId) {
-            return;
-        }
+    async onUserSelect(user) {
         this.state.details = null;
         this.state.auditUser = null;
         this.state.companyIds = [];
@@ -568,18 +557,18 @@ export class SecurityDomainAudit extends Component {
         this.state.groupCount = 0;
         this.state.modelSearch = "";
         this.state.selectedModel = false;
-        this.state.selectedUserId = userId;
+        this.state.selectedUser = user;
         this._saveSelection();
-        await this._loadUserPayload(userId);
+        await this._loadUserPayload(user.id);
     }
 
     async onUserOptionSelect(option) {
-        if (option.userId === this.state.selectedUserId) {
+        if (option.user.id === this.selectedUserId) {
             this._resetUserInput();
             return;
         }
-        this._saveRecentUsers(option.userId, this.state.selectedUserId);
-        await this.onUserSelect(option.userId);
+        this._saveRecentUsers(option.user.id, this.selectedUserId);
+        await this.onUserSelect(option.user);
     }
 
     onUserInputBlur({ inputValue }) {
@@ -623,8 +612,11 @@ export class SecurityDomainAudit extends Component {
     }
 
     async reloadAudit() {
-        this._saveSelection();
-        await this._loadUsers();
+        // Si aún no se ha cargado el usuario, se conserva la selección guardada
+        if (this.selectedUserId) {
+            this._saveSelection();
+        }
+        await this._loadInitialUser();
     }
 
     _getSavedSelection() {
@@ -639,7 +631,7 @@ export class SecurityDomainAudit extends Component {
         sessionStorage.setItem(
             SELECTION_STORAGE_KEY,
             JSON.stringify({
-                userId: this.state.selectedUserId || false,
+                userId: this.selectedUserId || false,
                 model: this.state.selectedModel || false,
                 companyIds: this.state.companyIds,
             })
@@ -647,7 +639,7 @@ export class SecurityDomainAudit extends Component {
     }
 
     async openSelectedUser() {
-        if (!this.selectedUser) {
+        if (!this.state.selectedUser) {
             return;
         }
         try {
@@ -668,7 +660,7 @@ export class SecurityDomainAudit extends Component {
                 view_mode: "form",
                 view_id: viewId,
                 views: [[viewId, "form"]],
-                res_id: this.selectedUser.id,
+                res_id: this.state.selectedUser.id,
                 target: "new",
                 context: {
                     search_default_filter_no_share: 1,

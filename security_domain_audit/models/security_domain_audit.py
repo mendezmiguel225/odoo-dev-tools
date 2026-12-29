@@ -5,13 +5,15 @@ from datetime import date, datetime
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 from odoo.osv import expression
-from odoo.tools import sql
+from odoo.tools import escape_psql, sql
 from odoo.tools.safe_eval import safe_eval
 
 _logger = logging.getLogger(__name__)
 
 # Máximo de registros que se cuentan por dominio: evita bloquear el worker.
 COUNT_LIMIT = 10000
+# Máximo de usuarios que se envían al buscador: puede haber miles de portal.
+USER_LIMIT = 80
 
 MENU_ACTION_MODEL_FIELDS = {
     "ir.actions.act_window": "res_model",
@@ -56,23 +58,45 @@ class SecurityDomainAudit(models.TransientModel):
         ).env
 
     @api.model
-    def get_audit_users(self):
+    def search_audit_users(self, term="", first_ids=None, limit=USER_LIMIT):
+        """Usuarios auditables que coinciden con la búsqueda, los internos primero.
+
+        :param term: palabras que deben aparecer en el nombre o el login
+        :param first_ids: usuarios que encabezan el resultado, en ese orden
+        :return: ``{"users": [...], "has_more": bool}``
+        """
         self._ensure_audit_rights()
         # Usuarios internos y de portal; se excluyen los públicos (anónimos)
         domain = [("active", "=", True)]
         public_group = self.env.ref("base.group_public", raise_if_not_found=False)
         if public_group:
             domain.append(("groups_id", "not in", public_group.ids))
-        users = self.env["res.users"].search(domain, order="name")
-        return [
-            {
-                "id": user.id,
-                "name": user.display_name,
-                "login": user.login,
-                "share": user.share,
-            }
-            for user in users
-        ]
+        for word in (term or "").split():
+            word = escape_psql(word)
+            domain += ["|", ("name", "ilike", word), ("login", "ilike", word)]
+        user_model = self.env["res.users"]
+        users = user_model
+        if first_ids:
+            found = user_model.search(domain + [("id", "in", first_ids)])
+            users = found.sorted(lambda user: first_ids.index(user.id))[:limit]
+        # Uno más del límite para saber si quedan usuarios sin mostrar
+        users += user_model.search(
+            domain + [("id", "not in", users.ids)],
+            order="share, name, id",
+            limit=limit + 1 - len(users),
+        )
+        return {
+            "users": [
+                {
+                    "id": user.id,
+                    "name": user.display_name,
+                    "login": user.login,
+                    "share": user.share,
+                }
+                for user in users[:limit]
+            ],
+            "has_more": len(users) > limit,
+        }
 
     @api.model
     def get_user_audit_payload(self, user_id):

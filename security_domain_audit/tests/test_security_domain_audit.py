@@ -67,7 +67,7 @@ class TestSecurityDomainAudit(TransactionCase):
     def test_rpc_requires_settings_group(self):
         audit = self.audit.with_user(self.user)
         with self.assertRaises(AccessError):
-            audit.get_audit_users()
+            audit.search_audit_users()
         with self.assertRaises(AccessError):
             audit.get_user_audit_payload(self.user.id)
         with self.assertRaises(AccessError):
@@ -77,14 +77,58 @@ class TestSecurityDomainAudit(TransactionCase):
         with self.assertRaises(AccessError):
             audit.check_record(self.user.id, "res.partner", self.partners[0].id)
 
+    def _search_users(self, *args, **kwargs):
+        result = self.audit.search_audit_users(*args, **kwargs)
+        return [user["id"] for user in result["users"]], result["has_more"]
+
     def test_audit_users_include_portal(self):
         portal = new_test_user(self.env, login="audit_portal", groups="base.group_portal")
-        users = {user["id"]: user for user in self.audit.get_audit_users()}
+        public = self.env.ref("base.public_user")
+        result = self.audit.search_audit_users(
+            first_ids=(portal + self.user + public).ids
+        )
+        users = {user["id"]: user for user in result["users"]}
         self.assertIn(portal.id, users)
         self.assertTrue(users[portal.id]["share"])
         self.assertFalse(users[self.user.id]["share"])
-        public = self.env.ref("base.public_user")
         self.assertNotIn(public.id, users)
+
+    def test_search_users(self):
+        portal, internal, other = (
+            new_test_user(self.env, login=login, name=name, groups=group)
+            for login, name, group in (
+                ("zzaudit_1", "Aaa Zzaudit", "base.group_portal"),
+                ("zzaudit_2", "Zzz Zzaudit", "base.group_user"),
+                ("zzauditx3", "Zzz Other", "base.group_user"),
+            )
+        )
+        # Los internos primero, aunque el de portal vaya antes por nombre
+        self.assertEqual(
+            self._search_users("zzaudit_"), ([internal.id, portal.id], False)
+        )
+        # Todas las palabras deben aparecer, en el nombre o en el login
+        self.assertEqual(self._search_users("OTHER zzauditx"), ([other.id], False))
+        self.assertEqual(self._search_users("other zzaudit_1"), ([], False))
+        # El resultado se limita y avisa de que hay más
+        self.assertEqual(self._search_users("zzaudit_", limit=1), ([internal.id], True))
+        self.assertEqual(
+            self._search_users("zzaudit_", limit=2), ([internal.id, portal.id], False)
+        )
+
+    def test_search_users_first(self):
+        portal = new_test_user(self.env, login="audit_portal", groups="base.group_portal")
+        first_ids = [portal.id, self.user.id]
+        user_ids, has_more = self._search_users(first_ids=first_ids, limit=3)
+        self.assertEqual(user_ids[:2], first_ids)
+        self.assertEqual(len(set(user_ids)), len(user_ids))
+        self.assertEqual(
+            self._search_users(first_ids=first_ids, limit=1), ([portal.id], True)
+        )
+        # Un usuario que ya no se puede auditar no ocupa sitio
+        portal.active = False
+        self.assertEqual(
+            self._search_users(first_ids=first_ids, limit=1)[0], [self.user.id]
+        )
 
     def test_portal_user_audit(self):
         """Auditar a un usuario de portal no debe fallar por falta de ACL en menús."""

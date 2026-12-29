@@ -99,13 +99,13 @@
                     <div class="o_sdi_header_info">
                         <div class="small text-muted">
                             Active user:
-                            <strong t-if="selectedUser"><t t-out="selectedUser.name"/> (<t t-out="selectedUser.login"/>)</strong>
-                            <span t-if="!selectedUser">-</span>
+                            <strong t-if="state.selectedUser"><t t-out="state.selectedUser.name"/> (<t t-out="state.selectedUser.login"/>)</strong>
+                            <span t-if="!state.selectedUser">-</span>
                             <button
                                 type="button"
                                 class="btn btn-sm btn-outline-primary ms-2"
                                 title="Open user permissions"
-                                t-att-disabled="!selectedUser"
+                                t-att-disabled="!state.selectedUser"
                                 t-on-click="openSelectedUser">
                                 <i class="fa fa-list me-1"/>Open permissions
                             </button>
@@ -189,8 +189,8 @@
                     <div class="alert alert-light border d-flex justify-content-between align-items-center mb-3" role="status">
                         <span>
                             Current context:
-                            <strong t-if="selectedUser"> <t t-out="selectedUser.name"/></strong>
-                            <span t-if="!selectedUser"> no user</span>
+                            <strong t-if="state.selectedUser"> <t t-out="state.selectedUser.name"/></strong>
+                            <span t-if="!state.selectedUser"> no user</span>
                         </span>
                         <span>
                             <strong t-if="selectedModelInfo"><t t-out="selectedModelInfo.name"/></strong>
@@ -477,7 +477,7 @@
                                     <div class="col-lg-6">
                                         <label class="form-label fw-semibold mb-1">Global domain (AND)</label>
                                         <DomainSelector
-                                            t-key="'global-' + state.selectedUserId + '-' + state.selectedModel + '-' + modeRow.mode + '-' + modeRow.payload.global_domain"
+                                            t-key="'global-' + selectedUserId + '-' + state.selectedModel + '-' + modeRow.mode + '-' + modeRow.payload.global_domain"
                                             t-if="state.selectedModel &amp;&amp; modeRow.payload.domain_selector_supported &amp;&amp; !modeRow.payload.global_domain_error"
                                             resModel="state.selectedModel"
                                             domain="modeRow.payload.global_domain"
@@ -502,7 +502,7 @@
                                     <div class="col-lg-6">
                                         <label class="form-label fw-semibold mb-1">Domain of all the user's groups (OR)</label>
                                         <DomainSelector
-                                            t-key="'groups-' + state.selectedUserId + '-' + state.selectedModel + '-' + modeRow.mode + '-' + modeRow.payload.user_groups_domain"
+                                            t-key="'groups-' + selectedUserId + '-' + state.selectedModel + '-' + modeRow.mode + '-' + modeRow.payload.user_groups_domain"
                                             t-if="state.selectedModel &amp;&amp; modeRow.payload.domain_selector_supported &amp;&amp; !modeRow.payload.user_groups_domain_error"
                                             resModel="state.selectedModel"
                                             domain="modeRow.payload.user_groups_domain"
@@ -527,7 +527,7 @@
                                     <div class="col-lg-6">
                                         <label class="form-label fw-semibold mb-1">Theoretical domain of the user (global AND groups AND inherited)</label>
                                         <DomainSelector
-                                            t-key="'effective-' + state.selectedUserId + '-' + state.selectedModel + '-' + modeRow.mode + '-' + modeRow.payload.effective_user_domain"
+                                            t-key="'effective-' + selectedUserId + '-' + state.selectedModel + '-' + modeRow.mode + '-' + modeRow.payload.effective_user_domain"
                                             t-if="state.selectedModel &amp;&amp; modeRow.payload.domain_selector_supported &amp;&amp; !modeRow.payload.effective_user_domain_error"
                                             resModel="state.selectedModel"
                                             domain="modeRow.payload.effective_user_domain"

@@ -874,6 +874,12 @@ msgstr "Demasiados registros para contarlos"
 #. module: security_domain_audit
 #. odoo-javascript
 #: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Type to find more users..."
+msgstr "Escribe para encontrar más usuarios..."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
 msgid "Unable to check the record."
 msgstr "No se ha podido comprobar el registro."
 
@@ -900,6 +906,12 @@ msgstr "No se han podido cargar los usuarios del auditor."
 #: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
 msgid "Unable to open the user permissions view."
 msgstr "No se ha podido abrir la vista de permisos del usuario."
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Unable to search users"
+msgstr "No se han podido buscar los usuarios"
 
 #. module: security_domain_audit
 #. odoo-javascript

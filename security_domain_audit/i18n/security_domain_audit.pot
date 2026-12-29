@@ -853,6 +853,12 @@ msgstr ""
 #. module: security_domain_audit
 #. odoo-javascript
 #: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Type to find more users..."
+msgstr ""
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
 msgid "Unable to check the record."
 msgstr ""
 
@@ -878,6 +884,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
 msgid "Unable to open the user permissions view."
+msgstr ""
+
+#. module: security_domain_audit
+#. odoo-javascript
+#: code:addons/security_domain_audit/static/src/js/security_domain_audit.js:0
+msgid "Unable to search users"
 msgstr ""
 
 #. module: security_domain_audit
